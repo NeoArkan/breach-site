@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Breach · A pause card for autopilot scrolling</title>
   <meta name="description" content="Breach is an Android app that interrupts autopilot scrolling on Instagram with a card: leave or continue. Nothing is blocked. Closed test, adults only." />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <header class="site-header">
@@ -76,6 +76,7 @@
           <h2>Try the card</h2>
           <p>In the app, this card appears after a time threshold is reached. Here you can see it right away.</p>
           <p class="notice"><strong>This is a demo.</strong> No data is collected: nothing you tap is recorded or sent anywhere.</p>
+          <p class="small">This demo does not collect or send any data. The app itself, with your consent, sends your answers to the cards and a summary of each session, linked to a code and never to a name, as explained in the <a href="#privacy">Privacy</a> section.</p>
           <p class="muted small">The cards are shown exactly as in the app, in French. The feed is a generic placeholder, not a real app.</p>
           <button type="button" class="button" id="simulate">Simulate 3 minutes of scrolling</button>
         </div>
@@ -96,7 +97,9 @@
 
             <!-- Demo card, shown on top of the feed (same as the in-app overlay). -->
             <div class="overlay" id="overlay" hidden>
-              <button type="button" class="overlay-close" id="closeDemo">Close</button>
+              <div class="overlay-bar">
+                <button type="button" class="overlay-close" id="closeDemo">Close</button>
+              </div>
               <iframe id="cardFrame" title="Breach card demo (no data sent)" loading="lazy"></iframe>
             </div>
           </div>
@@ -110,13 +113,18 @@
         <h2>See it in the app</h2>
         <!--
           DEMO VIDEO — TO ADD LATER
-          1. Put the video file in a "media/" folder of this site, for example: media/breach-demo.mp4
-             (keep it small: short clip, H.264, ideally under 10 MB).
-          2. Replace the placeholder <div class="video-placeholder"> below with:
-             <video class="video" controls playsinline preload="metadata" src="media/breach-demo.mp4"></video>
-          3. Optional: add poster="media/breach-demo.jpg" (a still image shown before playing).
+          Put the video file at: media/breach-demo.mp4 (short clip, H.264, ideally under 10 MB).
+          Nothing else to change: the page checks if the file exists. If it does, the player is shown
+          and "Demo video coming soon." is hidden. If it does not, the text stays visible.
+          Optional: add poster="media/breach-demo.jpg" on the <video> tag (still image before playing).
         -->
-        <div class="video-placeholder">Demo video coming soon.</div>
+        <div class="video-block">
+          <video class="video" id="demoVideo" controls playsinline preload="metadata" hidden>
+            <source src="media/breach-demo.mp4" type="video/mp4" />
+            Your browser cannot play this video. <a href="media/breach-demo.mp4">Download the demo video</a>.
+          </video>
+          <div class="video-placeholder" id="videoPlaceholder">Demo video coming soon.</div>
+        </div>
       </div>
     </section>
 
@@ -168,6 +176,7 @@
           <li>No ads. Your name and location are not collected.</li>
           <li>Your answers to the cards and a summary of each session are sent, linked to a code, never to a name.</li>
           <li>Each permission is requested separately and can be withdrawn in the app.</li>
+          <li>The version you can download on this site does not use Android's accessibility service.</li>
         </ul>
         <p><a href="https://neoarkan.github.io/breachproject/politique.html">Read the full privacy policy</a> (in French).</p>
       </div>
@@ -190,6 +199,19 @@
   </footer>
 
   <script>
+    // Demo video: shown only if media/breach-demo.mp4 exists on this site (same-site check, no tracking).
+    (function () {
+      const video = document.getElementById("demoVideo");
+      const placeholder = document.getElementById("videoPlaceholder");
+      fetch("media/breach-demo.mp4", { method: "HEAD" })
+        .then((r) => {
+          if (!r.ok) return;
+          video.hidden = false;
+          placeholder.hidden = true;
+        })
+        .catch(() => {});
+    })();
+
     // "Try the card": speeds up the fake feed briefly, then shows the demo card on top.
     // The demo card page (demo/card.html) makes no network call.
     (function () {

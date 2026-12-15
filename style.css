@@ -122,7 +122,7 @@ p { margin: 0 0 14px; }
 }
 .phone-screen {
   position: relative;
-  height: 660px;
+  height: 704px;
   overflow: hidden;
   border-radius: 28px;
   background: #1c1f27;
@@ -147,10 +147,11 @@ p { margin: 0 0 14px; }
 .m2 { background: linear-gradient(135deg, #332d3a, #4a3f52); }
 .m3 { background: linear-gradient(135deg, #2b3a36, #3d5049); }
 
-.overlay { position: absolute; inset: 0; background: #0f1115; }
-.overlay iframe { width: 100%; height: 100%; border: 0; display: block; }
+.overlay { position: absolute; inset: 0; background: #0f1115; display: flex; flex-direction: column; }
+/* Top bar reserved for the Close button, so it never covers the card. */
+.overlay-bar { flex: none; height: 44px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; }
+.overlay iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
 .overlay-close {
-  position: absolute; top: 10px; right: 10px; z-index: 2;
   padding: 6px 12px; border: 0; border-radius: 8px;
   background: #e5e7eb; color: #111; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
 }
