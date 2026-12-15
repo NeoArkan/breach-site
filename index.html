@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breach · A pause card for autopilot scrolling</title>
+  <meta name="description" content="Breach is an Android app that interrupts autopilot scrolling on Instagram with a card: leave or continue. Nothing is blocked. Closed test, adults only." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#top">Breach</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#try">Try the card</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ---------- Hero ---------- -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Android app · closed test</p>
+        <h1>Breach</h1>
+        <p class="tagline">Scrolling runs on autopilot, with no natural stopping point. Breach adds one: an unexpected card that gives you a moment to choose.</p>
+        <div class="hero-actions">
+          <a class="button" href="#download">Download the test build</a>
+          <a class="button button-ghost" href="#try">Try the card</a>
+        </div>
+        <p class="small muted">French only for now · Adults only (18+) · Not affiliated with Instagram or Meta</p>
+      </div>
+    </section>
+
+    <!-- ---------- Why ---------- -->
+    <section class="section" id="why">
+      <div class="wrap narrow">
+        <h2>The idea</h2>
+        <p>Breach is built on a well-known principle from cognitive science: habits are triggered by context. Interrupt the context, and you open a window for a conscious choice.</p>
+        <p>Scrolling runs on autopilot and never offers a natural place to stop. Breach breaks that context with a system of unexpected interrupters (pop-ups).</p>
+      </div>
+    </section>
+
+    <!-- ---------- How it works ---------- -->
+    <section class="section alt" id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="muted">In its most basic version:</p>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>You use Instagram as usual</h3>
+            <p>Breach keeps track of the time spent on Instagram.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>A threshold is reached</h3>
+            <p>Once a time threshold is reached, a card appears on top of the app.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>You choose</h3>
+            <p>Two options: leave or continue. Nothing is blocked. The decision stays yours.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ---------- Try the card ---------- -->
+    <section class="section" id="try">
+      <div class="wrap try-grid">
+        <div>
+          <h2>Try the card</h2>
+          <p>In the app, this card appears after a time threshold is reached. Here you can see it right away.</p>
+          <p class="notice"><strong>This is a demo.</strong> No data is collected: nothing you tap is recorded or sent anywhere.</p>
+          <p class="muted small">The cards are shown exactly as in the app, in French. The feed is a generic placeholder, not a real app.</p>
+          <button type="button" class="button" id="simulate">Simulate 3 minutes of scrolling</button>
+        </div>
+
+        <div class="phone" aria-label="Demo phone screen">
+          <div class="phone-screen" id="phoneScreen">
+            <!-- Generic fake feed: grey placeholders only, no brand, no real content. -->
+            <div class="feed" id="feed" aria-hidden="true">
+              <div class="feed-track">
+                <div class="post"><div class="post-head"><span class="avatar"></span><span class="line w40"></span></div><div class="post-media m1"></div><span class="line w80"></span><span class="line w60"></span></div>
+                <div class="post"><div class="post-head"><span class="avatar"></span><span class="line w50"></span></div><div class="post-media m2"></div><span class="line w70"></span><span class="line w40"></span></div>
+                <div class="post"><div class="post-head"><span class="avatar"></span><span class="line w30"></span></div><div class="post-media m3"></div><span class="line w90"></span><span class="line w50"></span></div>
+                <div class="post"><div class="post-head"><span class="avatar"></span><span class="line w40"></span></div><div class="post-media m1"></div><span class="line w80"></span><span class="line w60"></span></div>
+                <div class="post"><div class="post-head"><span class="avatar"></span><span class="line w50"></span></div><div class="post-media m2"></div><span class="line w70"></span><span class="line w40"></span></div>
+                <div class="post"><div class="post-head"><span class="avatar"></span><span class="line w30"></span></div><div class="post-media m3"></div><span class="line w90"></span><span class="line w50"></span></div>
+              </div>
+            </div>
+
+            <!-- Demo card, shown on top of the feed (same as the in-app overlay). -->
+            <div class="overlay" id="overlay" hidden>
+              <button type="button" class="overlay-close" id="closeDemo">Close</button>
+              <iframe id="cardFrame" title="Breach card demo (no data sent)" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Demo video ---------- -->
+    <section class="section alt" id="video">
+      <div class="wrap narrow">
+        <h2>See it in the app</h2>
+        <!--
+          DEMO VIDEO — TO ADD LATER
+          1. Put the video file in a "media/" folder of this site, for example: media/breach-demo.mp4
+             (keep it small: short clip, H.264, ideally under 10 MB).
+          2. Replace the placeholder <div class="video-placeholder"> below with:
+             <video class="video" controls playsinline preload="metadata" src="media/breach-demo.mp4"></video>
+          3. Optional: add poster="media/breach-demo.jpg" (a still image shown before playing).
+        -->
+        <div class="video-placeholder">Demo video coming soon.</div>
+      </div>
+    </section>
+
+    <!-- ---------- What Breach does not do ---------- -->
+    <section class="section" id="not">
+      <div class="wrap narrow">
+        <h2>What Breach does not do</h2>
+        <ul class="checklist">
+          <li>It does not block anything. The card offers a choice; you decide.</li>
+          <li>No ads.</li>
+          <li>It does not collect your name or your location.</li>
+          <li>No accessibility service.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Status & download ---------- -->
+    <section class="section alt" id="download">
+      <div class="wrap narrow">
+        <h2>Where Breach is today</h2>
+        <ul class="facts">
+          <li><strong>Closed test.</strong> Breach is an early test build, not a finished product.</li>
+          <li><strong>French only</strong> for now.</li>
+          <li><strong>Adults only</strong> (18 and over).</li>
+          <li><strong>Android only.</strong></li>
+          <li>Built by a solo founder in Brussels.</li>
+        </ul>
+
+        <h3>Permissions</h3>
+        <ul class="facts">
+          <li>Usage access</li>
+          <li>Display over other apps</li>
+          <li>A permanent notification</li>
+        </ul>
+        <p>Each one is requested separately and can be withdrawn in the app. No accessibility service.</p>
+
+        <div class="download-box">
+          <a class="button button-large" href="downloads/breach-play-1.0-public.apk" download>Download the test build (Android APK, adults only)</a>
+          <p class="small muted">The file is installed outside the Play Store: Android will ask you to allow installs from your browser, and may show a security warning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Privacy ---------- -->
+    <section class="section" id="privacy">
+      <div class="wrap narrow">
+        <h2>Privacy</h2>
+        <ul class="checklist">
+          <li>No ads. Your name and location are not collected.</li>
+          <li>Your answers to the cards and a summary of each session are sent, linked to a code, never to a name.</li>
+          <li>Each permission is requested separately and can be withdrawn in the app.</li>
+        </ul>
+        <p><a href="https://neoarkan.github.io/breachproject/politique.html">Read the full privacy policy</a> (in French).</p>
+      </div>
+    </section>
+
+    <!-- ---------- Contact ---------- -->
+    <section class="section alt" id="contact">
+      <div class="wrap narrow">
+        <h2>Contact</h2>
+        <p>Questions, feedback, or a request about your data: <a href="mailto:neoarkan@proton.me">neoarkan@proton.me</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Breach is not affiliated with Instagram or Meta.</p>
+      <p class="muted">Brussels · <a href="mailto:neoarkan@proton.me">neoarkan@proton.me</a> · <a href="https://neoarkan.github.io/breachproject/politique.html">Privacy policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // "Try the card": speeds up the fake feed briefly, then shows the demo card on top.
+    // The demo card page (demo/card.html) makes no network call.
+    (function () {
+      const simulate = document.getElementById("simulate");
+      const overlay = document.getElementById("overlay");
+      const frame = document.getElementById("cardFrame");
+      const feed = document.getElementById("feed");
+      const close = document.getElementById("closeDemo");
+      let timer = null;
+
+      simulate.addEventListener("click", () => {
+        if (!overlay.hidden) return;
+        simulate.disabled = true;
+        feed.classList.add("fast");
+        timer = setTimeout(() => {
+          feed.classList.remove("fast");
+          frame.src = "demo/card.html?app=Instagram";
+          overlay.hidden = false;
+          simulate.disabled = false;
+        }, 1200);
+      });
+
+      close.addEventListener("click", () => {
+        clearTimeout(timer);
+        overlay.hidden = true;
+        frame.removeAttribute("src");
+        simulate.disabled = false;
+      });
+    })();
+  </script>
+</body>
+</html>
