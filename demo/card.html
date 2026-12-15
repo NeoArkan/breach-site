@@ -246,7 +246,7 @@
 </head>
 <body>
   <main class="card" id="mainCard">
-    <div class="badge">Kumo · Breach Pause</div>
+    <div class="badge">Breach</div>
     <h1 id="cardTitle">Chargement...</h1>
     <img class="card-image" id="cardImage" alt="" hidden />
     <p class="prompt" id="cardPrompt"></p>
@@ -589,10 +589,10 @@
         if (f) return f;
       }
       let lastId = "";
-      try { lastId = localStorage.getItem("kumo_last_card") || ""; } catch (e) {}
+      try { lastId = localStorage.getItem("breach_demo_last_card") || ""; } catch (e) {}
       const pool = ACTIVE_CARDS.filter((c) => c.id !== lastId);
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-      try { localStorage.setItem("kumo_last_card", chosen.id); } catch (e) {}
+      try { localStorage.setItem("breach_demo_last_card", chosen.id); } catch (e) {}
       return chosen;
     }
 
